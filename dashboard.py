@@ -7,7 +7,7 @@ st.set_page_config(page_title="Course Enrollment Dashboard", layout="wide")
 st.title("Course Enrollment by URM & Pell Grant History")
 st.caption("Enrollment broken down by URM and Pell status across academic years. Math 1 is offered every fall. Note: the 2018-19 total includes a one-time winter section.")
 
-# ── Load & prep ───────────────────────────────────────────────────────────────
+# Load & prep
 df = pd.read_csv("math_1.csv")
 
 # Collapse Unknown pell -> N (only 1 student, 2021-22)
@@ -95,7 +95,7 @@ fig2.update_xaxes(showgrid=False)
 fig2.update_yaxes(gridcolor="#eeeeee")
 st.plotly_chart(fig2, use_container_width=True)
 
-# ── Raw data expander ─────────────────────────────────────────────────────────
+# Raw data expander
 with st.expander("View raw data"):
     st.write("Scroll down for more.")
     st.dataframe(df, use_container_width=True)
